@@ -576,13 +576,32 @@ async function copyText(text, label = 'Copied!') {
 /* =========================================================
    SVG Visualizations: Radar Chart & Dublin District Map
    ========================================================= */
+function shortScaleLabel(s) {
+  const map = {
+    area: 'Area',
+    price: 'Rent',
+    unitType: '1-Bed Apt',
+    floorLevel: 'Above Ground',
+    walkAnchor: 'Walk Anchor',
+    naturalLight: 'Light',
+    berRating: 'BER',
+    modernCondition: 'Modern',
+    balcony: 'Balcony',
+    quietStreet: 'Quiet',
+    transit: 'Transit',
+  };
+  if (map[s.id]) return map[s.id];
+  const raw = String(s.label || '').split(/[\/(]/)[0].trim();
+  return raw.length > 12 ? raw.slice(0, 11).trim() + '…' : raw;
+}
+
 function buildRadarSvg(scales) {
   const items = (scales || []).slice(0, 8);
   const n = items.length;
   if (n < 3) {
     return `<div style="font-size:13px;color:var(--ink-muted);padding:18px;text-align:center;">Add at least 3 criteria to render the radar chart.</div>`;
   }
-  const cx = 145, cy = 140, R = 92;
+  const cx = 180, cy = 138, R = 76;
   const angleFor = (i) => (-Math.PI / 2) + (i * 2 * Math.PI) / n;
   const pt = (r, i) => {
     const a = angleFor(i);
@@ -600,18 +619,22 @@ function buildRadarSvg(scales) {
   for (let i = 0; i < n; i++) {
     const [x, y] = pt(R, i);
     axes += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--border-strong)" stroke-width="0.9" opacity="0.7"/>`;
-    const [lx, ly] = pt(R + 24, i);
-    const shortName = items[i].label.split(/[\/(]/)[0].trim().slice(0, 14);
-    const anchor = lx < cx - 12 ? 'end' : lx > cx + 12 ? 'start' : 'middle';
-    labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" fill="var(--ink-secondary)" font-size="10.5" font-weight="600">${esc(shortName)}</text>`;
-    labels += `<text x="${lx.toFixed(1)}" y="${(ly + 16).toFixed(1)}" text-anchor="${anchor}" fill="var(--primary)" font-family="var(--font-mono)" font-size="9.5" font-weight="700">${Number(items[i].score).toFixed(1)}</text>`;
+    const a = angleFor(i);
+    const cos = Math.cos(a);
+    const sin = Math.sin(a);
+    const [lx, ly] = pt(R + 18, i);
+    const shortName = shortScaleLabel(items[i]);
+    const anchor = cos < -0.25 ? 'end' : cos > 0.25 ? 'start' : 'middle';
+    const yBase = sin < -0.6 ? ly - 8 : sin > 0.6 ? ly + 10 : ly + 1;
+    labels += `<text x="${lx.toFixed(1)}" y="${yBase.toFixed(1)}" text-anchor="${anchor}" fill="var(--ink-secondary)" font-size="11" font-weight="600">${esc(shortName)}</text>`;
+    labels += `<text x="${lx.toFixed(1)}" y="${(yBase + 13).toFixed(1)}" text-anchor="${anchor}" fill="var(--primary)" font-family="var(--font-mono)" font-size="10" font-weight="700">${Number(items[i].score).toFixed(1)}</text>`;
   }
 
   const dataPts = items.map((it, i) => pt((Math.max(0, Math.min(10, Number(it.score) || 0)) / 10) * R, i));
   const polyStr = dataPts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
   const dots = dataPts.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="var(--primary)" stroke="var(--bg-elevated)" stroke-width="2"/>`).join('');
 
-  return `<svg class="radar-svg" viewBox="0 0 290 282" role="img" aria-label="Priority scales radar chart">
+  return `<svg class="radar-svg" viewBox="0 0 360 278" role="img" aria-label="Priority scales radar chart">
     ${grid}
     ${axes}
     <polygon points="${polyStr}" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.4" stroke-linejoin="round"/>
@@ -2171,6 +2194,10 @@ function init() {
   }
 
   renderAll();
+
+  // Optional deep-link tab (#tab=view|tweak|score|agy)
+  const tabMatch = location.hash.match(/^#tab=(view|tweak|score|agy)$/);
+  if (tabMatch) switchTab(tabMatch[1]);
 }
 
 init();
