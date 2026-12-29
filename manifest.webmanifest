@@ -1,0 +1,19 @@
+{
+  "name": "AGY Preferences Studio",
+  "short_name": "Preferences",
+  "description": "Mobile-first hub to view, tweak, test, and sync your personal preferences and priority scales with Antigravity.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0F6A52",
+  "background_color": "#F7F6F2",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F6A52" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Preferences" />
+  <title>AGY Preferences Studio</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Glass Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <img class="brand-mark" src="./icon.svg" alt="AGY Preferences" width="34" height="34" />
+          <div class="brand-text">
+            <span class="brand-title">Preferences</span>
+            <span class="brand-sub">AGY Studio</span>
+          </div>
+        </div>
+
+        <!-- Desktop Segmented Nav -->
+        <nav class="desktop-nav" aria-label="Primary sections">
+          <button type="button" class="nav-btn active" data-tab="view">
+            <span class="nav-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span>
+            <span>View</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="tweak">
+            <span class="nav-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>
+            <span>Tweak</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="score">
+            <span class="nav-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+            <span>Score</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="agy">
+            <span class="nav-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L19 21l-7-4-7 4 7-19z"/></svg></span>
+            <span>AGY</span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="sync-status-btn" class="sync-pill" data-state="local" title="Cloud sync status">
+            <span class="sync-dot"></span>
+            <span id="sync-status-text">Local</span>
+          </button>
+          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
+        </div>
+      </div>
+
+      <!-- Profile Pills Strip -->
+      <div class="profile-strip" id="profile-strip" role="tablist" aria-label="Preference profiles"></div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div id="shared-banner" class="shared-banner hidden">
+      <span><strong>Viewing shared profile link.</strong> Save it to your local profiles?</span>
+      <button type="button" id="save-shared-btn" class="btn btn-primary btn-sm">Import</button>
+    </div>
+
+    <!-- ==================== TAB 1: VIEW ==================== -->
+    <section id="tab-view" class="tab-panel active" aria-label="Overview dashboard">
+      <div class="grid-layout" id="view-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 2: TWEAK ==================== -->
+    <section id="tab-tweak" class="tab-panel" aria-label="Tweak preferences and scales">
+      <div class="grid-layout" id="tweak-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 3: SCORE ==================== -->
+    <section id="tab-score" class="tab-panel" aria-label="Test listing scorer">
+      <div class="grid-layout" id="score-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 4: AGY ==================== -->
+    <section id="tab-agy" class="tab-panel" aria-label="AGY prompts, sharing and sync">
+      <div class="grid-layout" id="agy-grid"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button type="button" class="nav-btn active" data-tab="view">
+      <span class="nav-ico" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+      </span>
+      <span>View</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tweak">
+      <span class="nav-ico" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      </span>
+      <span>Tweak</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="score">
+      <span class="nav-ico" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      </span>
+      <span>Score</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="agy">
+      <span class="nav-ico" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L19 21l-7-4-7 4 7-19z"/></svg>
+      </span>
+      <span>AGY</span>
+    </button>
+  </nav>
+
+  <!-- Modal: Create New Profile -->
+  <div id="new-profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="card-head" style="margin-bottom:10px;">
+        <div>
+          <div class="card-kicker">New Preference Profile</div>
+          <h2 id="modal-title" class="card-title">Create Profile</h2>
+        </div>
+        <button type="button" id="close-modal-btn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Template</label>
+        <div class="tpl-grid" id="template-grid"></div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="new-profile-name">Profile Name</label>
+        <input id="new-profile-name" class="input" type="text" placeholder="e.g., Weekend Trips, Restaurants..." />
+      </div>
+      <div class="field">
+        <label class="field-label" for="new-profile-icon">Emoji Icon</label>
+        <input id="new-profile-icon" class="input" type="text" maxlength="4" value="✨" />
+      </div>
+      <div class="btn-row">
+        <button type="button" id="cancel-modal-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirm-new-profile-btn" class="btn btn-primary">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Profile Options (Rename / Duplicate / Delete) -->
+  <div id="profile-menu-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-card">
+      <div class="card-head" style="margin-bottom:10px;">
+        <div>
+          <div class="card-kicker">Profile Settings</div>
+          <h2 id="pm-title" class="card-title">Manage Profile</h2>
+        </div>
+        <button type="button" id="close-pm-btn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="field">
+        <label class="field-label" for="pm-name-input">Name</label>
+        <input id="pm-name-input" class="input" type="text" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="pm-icon-input">Icon</label>
+        <input id="pm-icon-input" class="input" type="text" maxlength="4" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="pm-summary-input">One-Line Summary</label>
+        <textarea id="pm-summary-input" class="textarea" style="min-height:70px;"></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="pm-save-btn" class="btn btn-primary">Save</button>
+        <button type="button" id="pm-dup-btn" class="btn btn-secondary">Duplicate</button>
+      </div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button type="button" id="pm-delete-btn" class="btn btn-danger btn-block">Delete Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
